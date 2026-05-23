@@ -1,0 +1,68 @@
+{
+  "title": "Runpod ffmpeg (Transcode · Thumbnail · GIF · Scene · Waveform)",
+  "description": "Pure-CPU serverless ffmpeg toolkit. Probe, thumbnail, GIF, transcode, trim, concat, audio extract, frame grab, scene detection, waveform/spectrogram rendering, and subtitle burn-in. Returns base64 for small outputs and signals when results exceed the size budget.",
+  "type": "serverless",
+  "category": "media",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "CPU",
+    "containerDiskInGb": 10,
+    "presets": [
+      {
+        "name": "Thumbnail+Probe",
+        "defaults": {
+          "TASKS": "thumbnail,probe",
+          "FFMPEG_TIMEOUT": "60"
+        }
+      },
+      {
+        "name": "GIF Creator",
+        "defaults": {
+          "TASKS": "gif",
+          "FFMPEG_TIMEOUT": "120"
+        }
+      },
+      {
+        "name": "Transcoder",
+        "defaults": {
+          "TASKS": "transcode",
+          "FFMPEG_TIMEOUT": "300"
+        }
+      },
+      {
+        "name": "Audio Extractor",
+        "defaults": {
+          "TASKS": "extract_audio",
+          "FFMPEG_TIMEOUT": "180"
+        }
+      },
+      {
+        "name": "Full Toolkit",
+        "defaults": {
+          "TASKS": "probe,thumbnail,metadata",
+          "FFMPEG_TIMEOUT": "300"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "FFMPEG_TIMEOUT",
+        "input": {
+          "name": "ffmpeg timeout (seconds)",
+          "type": "string",
+          "description": "Maximum seconds for any single ffmpeg/ffprobe invocation before it is killed.",
+          "default": "180"
+        }
+      },
+      {
+        "key": "MAX_OUTPUT_BYTES",
+        "input": {
+          "name": "Max output bytes",
+          "type": "string",
+          "description": "Maximum size of a single produced output to embed as base64 (defaults to 64 MiB).",
+          "default": "67108864"
+        }
+      }
+    ]
+  }
+}

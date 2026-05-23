@@ -1,0 +1,108 @@
+{
+  "tests": [
+    {
+      "name": "probe_small_mp4",
+      "input": {
+        "media_url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+        "tasks": ["probe"]
+      },
+      "timeout": 60000
+    },
+    {
+      "name": "thumbnail_at_5s",
+      "input": {
+        "media_url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+        "tasks": ["thumbnail"],
+        "thumbnail": {"at": 5.0, "output_format": "png", "width": 320}
+      },
+      "timeout": 60000
+    },
+    {
+      "name": "gif_three_seconds_10fps",
+      "input": {
+        "media_url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+        "tasks": ["gif"],
+        "gif": {"start": 5.0, "duration": 3.0, "fps": 10, "width": 240}
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "transcode_to_webm",
+      "input": {
+        "media_url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+        "tasks": ["transcode"],
+        "transcode": {
+          "output_format": "webm",
+          "vcodec": "libvpx-vp9",
+          "acodec": "libopus",
+          "crf": 36,
+          "scale": "320:-2"
+        }
+      },
+      "timeout": 300000
+    },
+    {
+      "name": "extract_audio_mp3",
+      "input": {
+        "media_url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+        "tasks": ["extract_audio"],
+        "extract_audio": {"output_format": "mp3", "bitrate": "128k"}
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "trim_5s_to_10s",
+      "input": {
+        "media_url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+        "tasks": ["trim"],
+        "trim": {"start": 5.0, "end": 10.0, "output_format": "mp4"}
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "eight_evenly_spaced_frames",
+      "input": {
+        "media_url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+        "tasks": ["frames"],
+        "frames": {"n": 8, "output_format": "png"}
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "scene_detect_threshold_0_4",
+      "input": {
+        "media_url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+        "tasks": ["scene_detect"],
+        "scene_detect": {"threshold": 0.4}
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "waveform_png",
+      "input": {
+        "media_url": "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+        "tasks": ["waveform"],
+        "waveform": {"width": 1200, "height": 240, "colors": "blue"}
+      },
+      "timeout": 120000
+    },
+    {
+      "name": "concat_two_clips",
+      "input": {
+        "media_urls": [
+          "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4",
+          "https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4"
+        ],
+        "tasks": ["concat"],
+        "concat": {"output_format": "mp4", "copy_codecs": true}
+      },
+      "timeout": 240000
+    }
+  ],
+  "config": {
+    "env": [
+      {"key": "FFMPEG_TIMEOUT", "value": "180"},
+      {"key": "MAX_OUTPUT_BYTES", "value": "67108864"}
+    ]
+  }
+}
